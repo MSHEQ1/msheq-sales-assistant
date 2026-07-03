@@ -1,0 +1,1090 @@
+<style>
+  :root{
+    --bg-0:#0F1419;
+    --bg-1:#171F28;
+    --bg-2:#1E2833;
+    --bg-3:#28333F;
+    --border:#2E3B48;
+    --text-0:#ECF1F5;
+    --text-1:#9DACBC;
+    --text-2:#69798A;
+    --red:#D3293B;
+    --red-dim:#7A1B27;
+    --amber:#D9A441;
+    --radius:10px;
+    --font-display:'Oswald', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  *{box-sizing:border-box;}
+
+  .msheq-app{
+    font-family:var(--font-body);
+    background:var(--bg-0);
+    color:var(--text-0);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    height:640px;
+    max-height:80vh;
+    border:1px solid var(--border);
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+
+  .msheq-header{
+    position:relative;
+    background:var(--bg-1);
+    padding:18px 22px 16px 22px;
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+  }
+  .msheq-header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:0.05;
+    background:repeating-linear-gradient(135deg, var(--red) 0 12px, transparent 12px 24px);
+    pointer-events:none;
+  }
+  .msheq-header-row{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .msheq-title-block{display:flex; align-items:center; gap:12px;}
+  .msheq-mark{
+    width:38px; height:38px; border-radius:8px;
+    background:var(--red);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.5px;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .msheq-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.3px;
+    line-height:1.1;
+    text-transform:uppercase;
+  }
+  .msheq-subtitle{
+    font-size:12.5px;
+    color:var(--text-1);
+    margin-top:2px;
+  }
+  .msheq-new-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-1);
+    font-family:var(--font-body);
+    font-size:12px;
+    font-weight:600;
+    padding:7px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:border-color 0.15s, color 0.15s;
+    white-space:nowrap;
+  }
+  .msheq-new-btn:hover{ border-color:var(--red); color:var(--text-0); }
+
+  .msheq-body{
+    flex:1;
+    overflow-y:auto;
+    padding:20px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(211,41,59,0.05), transparent 40%),
+      var(--bg-0);
+  }
+
+  .msheq-empty{
+    margin:auto 0;
+    text-align:center;
+    padding:10px 8px 4px 8px;
+  }
+  .msheq-empty-stamp{
+    width:52px; height:52px;
+    margin:0 auto 14px auto;
+    border:2px solid var(--amber);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--amber);
+    font-family:var(--font-display);
+    font-size:11px;
+    font-weight:700;
+    transform:rotate(-8deg);
+    letter-spacing:0.5px;
+  }
+  .msheq-empty h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:17px;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    margin:0 0 6px 0;
+  }
+  .msheq-empty p{
+    color:var(--text-1);
+    font-size:13px;
+    margin:0 0 18px 0;
+    max-width:340px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.5;
+  }
+  .msheq-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    max-width:420px;
+    margin:0 auto;
+  }
+  .msheq-chip{
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    color:var(--text-0);
+    font-size:12.5px;
+    font-family:var(--font-body);
+    padding:8px 13px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:border-color 0.15s, background 0.15s;
+    text-align:left;
+  }
+  .msheq-chip:hover{ border-color:var(--red); background:var(--bg-3); }
+
+  .msheq-msg{
+    display:flex;
+    gap:10px;
+    max-width:88%;
+    animation:msheqIn 0.2s ease;
+  }
+  @keyframes msheqIn{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+  .msheq-msg.user{ align-self:flex-end; flex-direction:row-reverse; }
+  .msheq-avatar{
+    width:26px; height:26px; border-radius:6px;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-size:10px;
+    font-weight:700;
+    margin-top:2px;
+  }
+  .msheq-msg.assistant .msheq-avatar{ background:var(--red); color:#fff; }
+  .msheq-msg.user .msheq-avatar{ background:var(--bg-3); color:var(--text-1); border:1px solid var(--border); }
+
+  .msheq-bubble{
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    padding:11px 14px;
+    border-radius:var(--radius);
+    font-size:13.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    word-wrap:break-word;
+  }
+  .msheq-msg.user .msheq-bubble{
+    background:var(--red-dim);
+    border-color:#8f2130;
+  }
+  .msheq-bubble table{ border-collapse:collapse; margin:8px 0; font-size:12.5px; width:100%; }
+  .msheq-bubble th, .msheq-bubble td{ border:1px solid var(--border); padding:5px 8px; text-align:left; }
+  .msheq-bubble th{ background:var(--bg-3); font-family:var(--font-body); font-weight:600; }
+  .msheq-bubble strong{ color:#fff; }
+  .msheq-bubble code{ background:var(--bg-3); padding:1px 5px; border-radius:4px; font-size:12px; }
+
+  .msheq-bubble.error{ border-color:var(--red); color:#F3B7BE; }
+
+  .msheq-typing{ display:flex; gap:4px; padding:4px 2px; }
+  .msheq-typing span{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--text-2);
+    animation:msheqBounce 1.1s infinite ease-in-out;
+  }
+  .msheq-typing span:nth-child(2){ animation-delay:0.15s; }
+  .msheq-typing span:nth-child(3){ animation-delay:0.3s; }
+  @keyframes msheqBounce{ 0%,60%,100%{ transform:translateY(0); opacity:0.5; } 30%{ transform:translateY(-4px); opacity:1; } }
+
+  .msheq-inputbar{
+    display:flex;
+    gap:10px;
+    padding:14px 16px;
+    background:var(--bg-1);
+    border-top:1px solid var(--border);
+  }
+  .msheq-inputbar textarea{
+    flex:1;
+    resize:none;
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    color:var(--text-0);
+    font-family:var(--font-body);
+    font-size:13.5px;
+    padding:10px 13px;
+    border-radius:8px;
+    outline:none;
+    max-height:90px;
+    line-height:1.4;
+    transition:border-color 0.15s;
+  }
+  .msheq-inputbar textarea:focus{ border-color:var(--red); }
+  .msheq-inputbar textarea::placeholder{ color:var(--text-2); }
+  .msheq-send{
+    background:var(--red);
+    border:none;
+    color:#fff;
+    width:42px;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background 0.15s, opacity 0.15s;
+    flex-shrink:0;
+  }
+  .msheq-send:hover{ background:#B92230; }
+  .msheq-send:disabled{ opacity:0.4; cursor:not-allowed; }
+
+  .msheq-foot{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--text-2);
+    padding:0 16px 12px 16px;
+    background:var(--bg-1);
+  }
+
+  .msheq-body::-webkit-scrollbar{ width:8px; }
+  .msheq-body::-webkit-scrollbar-thumb{ background:var(--bg-3); border-radius:4px; }
+
+  .msheq-app{ position:relative; }
+  .msheq-gate{
+    position:absolute; inset:0;
+    background:rgba(15,20,25,0.94);
+    display:flex; align-items:center; justify-content:center;
+    z-index:30; padding:24px; border-radius:14px;
+  }
+  .msheq-gate-card{
+    background:var(--bg-1);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px 24px;
+    max-width:300px;
+    text-align:center;
+  }
+  .msheq-gate-card .msheq-mark{ margin:0 auto 14px auto; }
+  .msheq-gate-card h3{
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    font-size:15px;
+    font-weight:600;
+    margin:0 0 8px 0;
+  }
+  .msheq-gate-card p{
+    font-size:12px;
+    color:var(--text-1);
+    line-height:1.5;
+    margin:0 0 16px 0;
+  }
+  .msheq-gate-card input{
+    width:100%;
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    color:var(--text-0);
+    font-family:var(--font-body);
+    font-size:13.5px;
+    padding:9px 12px;
+    border-radius:7px;
+    outline:none;
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .msheq-gate-card input:focus{ border-color:var(--red); }
+  .msheq-gate-card button{
+    width:100%;
+    background:var(--red);
+    border:none;
+    color:#fff;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:13px;
+    padding:10px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:background 0.15s;
+  }
+  .msheq-gate-card button:hover{ background:#B92230; }
+</style>
+
+<div class="msheq-app">
+  <div class="msheq-gate" id="msheqGate">
+    <div class="msheq-gate-card">
+      <div class="msheq-mark" style="width:38px;height:38px;">MQ</div>
+      <h3>Quick intro</h3>
+      <p>What's your name? Questions asked here are logged along with your name so we can improve the app and add any information it's missing.</p>
+      <input type="text" id="msheqNameInput" placeholder="e.g. Thabo M." maxlength="60" />
+      <button id="msheqGateBtn">Start chatting</button>
+    </div>
+  </div>
+  <div class="msheq-header">
+    <div class="msheq-header-row">
+      <div class="msheq-title-block">
+        <div class="msheq-mark">MQ</div>
+        <div>
+          <div class="msheq-title">MSHEQ Sales Assistant</div>
+          <div class="msheq-subtitle">Courses &middot; pricing &middot; accreditation</div>
+        </div>
+      </div>
+      <button class="msheq-new-btn" id="msheqNewBtn">New chat</button>
+    </div>
+  </div>
+
+  <div class="msheq-body" id="msheqBody">
+    <div class="msheq-empty" id="msheqEmpty">
+      <div class="msheq-empty-stamp">SETA<br/>OK</div>
+      <h3>Ask me anything, quote-fast</h3>
+      <p>I know MSHEQ's 2026 price list, unit standards, SETA accreditation, CPD points and course name synonyms — so you don't have to dig through spreadsheets mid-call.</p>
+      <div class="msheq-chips">
+        <button class="msheq-chip" data-q="What's the price for Legal Liability (OHSA), and is that per person or group?">Price for Legal Liability (OHSA)?</button>
+        <button class="msheq-chip" data-q="A client asked for 'Working at Heights' training - which of our courses is that, and what's the unit standard?">Client wants "Working at Heights" — which course?</button>
+        <button class="msheq-chip" data-q="Which SETA accredits Confined Space Rescue and when does that accreditation expire?">SETA accreditation for Confined Space Rescue?</button>
+        <button class="msheq-chip" data-q="Compare the price of Basic Working at Height as Group, Individual, E-Learning and Hybrid.">Compare Working at Height pricing options</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="msheq-inputbar">
+    <textarea id="msheqInput" placeholder="Ask about a course, price, or accreditation..." rows="1"></textarea>
+    <button class="msheq-send" id="msheqSend" aria-label="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
+  </div>
+  <div class="msheq-foot">Internal tool &middot; runs on a free Gemini API key, no Claude/Teams account needed &middot; always confirm final quotes with ops</div>
+</div>
+
+<script>
+(function(){
+
+  const KNOWLEDGE_BASE = `
+=== MSHEQ PRICE LIST 2026 (all prices excl. VAT, in ZAR) ===
+
+-- Group Training (per person) --
+Advanced Firefighter | 2 Days | R1750
+Basic Firefighter | 1 Day | R900
+Basic Food Safety & Hygiene | 1 Day | R950
+Basic Working at Height | 1 Day | R950
+Confined Space Entry | 2 Days | R2750
+Confined Space Rescue | 4 Days | R3850
+Construction Regulations | 1 Day | R1500
+Emergency Preparedness | 1 Day | R950
+Environmental Awareness | 1 Day | R950
+Erect & Dismantle Scaffolding | 1 Day | R1500
+Fall Arrest and Rescue | 3 Days | R4250
+Fall Protection Plan Developer | 2 Days | R1650
+First Aid Level 1 | 2 Days | R1050
+First Aid Level 2 | 3 Days | R2100
+Flagman | duration not specified | R750
+Handling of Hazardous Chemicals | 1 Day | R1050
+Hazard Identification & Risk Assessment | 1 Day | R1250
+Health & Safety for Supervisors | 1 Day | R1450
+Health & Safety Induction | 1 Day | R850
+Health & Safety Representative | 1 Day | R950
+Housekeeping & Hygiene | 1 Day | R850
+Hybrid Basic Firefighter (E-Learning & Practical) | duration not specified | R824.50
+Hybrid Basic Working at Height (E-Learning & Practical) | duration not specified | R962.50
+Hybrid First Aid Level 1 (E-Learning & Practical) | duration not specified | R962.50
+Incident Investigation | 1 Day | R950
+Legal Liability (MHSA) | 1 Day | R1500
+Legal Liability (OHSA) | 1 Day | R1500
+Novice Cherry Picker (4 Delegates) | 4 Days | R15000
+Novice Crane Training (4 Delegates) | 4 Days | R15000
+Novice Forklift Training (4 Delegates) | 4 Days | R15000
+Occupational Health & Safety Act | 1 Day | R900
+Personal Protective Equipment | 1 Day | R900
+Refresher Cherry Picker (4 Delegates) | 1 Day | R3650
+Refresher Crane Training (4 Delegates) | 1 Day | R3650
+Refresher First Aid Level 1 | 1 Day | R950
+Refresher First Aid Level 2 | 1 Day | R950
+Refresher Forklift Training (4 Delegates) | 1 Day | R3650
+Rigging and Slinging | 1 Day | R1250
+Scaffold Inspector | 1 Day | R1500
+Stacking & Storing | 1 Day | R900
+
+-- Virtual Reality Training --
+Virtual Reality - First Aid Level 1 | R1200
+Virtual Reality - Fire Fighting | R1200
+Virtual Reality - Working at Height | R1200
+
+-- Individual Training (per person) --
+Individual Advanced Firefighter | 2 Days | R1900
+Individual Basic Fire Fighting | 1 Day | R1000
+Individual Basic Working at Height | 1 Day | R1050
+Individual Construction Regulations | 1 Day | R1600
+Individual Emergency Preparedness | 1 Day | R1050
+Individual Erect & Dismantle Scaffolding | 2 Days | R1600
+Individual Fall Protection Plan Developer | 2 Days | R1750
+Individual First Aid Level 1 | 2 Days | R1150
+Individual First Aid Level 2 | 3 Days | R2150
+Individual Handling of Hazardous Chemicals | 1 Day | R1150
+Individual Hazard Identification & Risk Assessment | 1 Day | R1350
+Individual Health & Safety for Supervisors | 1 Day | R1550
+Individual Health & Safety Induction | 1 Day | R900
+Individual Health & Safety Representative | 1 Day | R1000
+Individual Housekeeping & Hygiene | 1 Day | R800
+Individual Incident Investigation | 1 Day | R1050
+Individual Legal Liability | 1 Day | R1600
+Individual Occupational Health & Safety Act | 1 Day | R1000
+Individual Personal Protective Equipment | 1 Day | R850
+Individual Safety for Hand and Electrical Tools | 1 Day | R950
+Individual Scaffold Inspector | 2 Days | R1600
+Individual Stacking & Storing | 1 Day | R1000
+
+-- E-Learning Training (per person) --
+E-Learning Basic Fire Fighting | R649
+E-Learning Basic Working at Height (Refresher) | R875
+E-Learning Confined Space Entry | R2250
+E-Learning Construction Regulations | R1200
+E-Learning Controlling Hazardous & Dangerous Goods | R950
+E-Learning Emergency Preparedness | R825
+E-Learning Environmental Legal Liability | R1200
+E-Learning Erect & Dismantle Scaffolding | R1200
+E-Learning Fall Protection Plan Developer | R1500
+E-Learning First Aid Level 1 (Refresher) | R900
+E-Learning Handling of Hazardous Chemicals | R950
+E-Learning Hazard Identification & Risk Assessment | R950
+E-Learning Health & Safety for Supervisors | R975
+E-Learning Health & Safety Induction | R627
+E-Learning Health & Safety Representative | R850
+E-Learning Housekeeping & Hygiene | R704
+E-Learning Incident Investigation | R750
+E-Learning Legal Liability | R1000
+E-Learning Legionella Awareness | R1250
+E-Learning Occupational Health & Safety Act | R800
+E-Learning Personal Protective Equipment | R650
+E-Learning Safety for Hand & Electrical Tools | R850
+E-Learning Scaffold Inspector | R1200
+E-Learning Stacking & Storing | R825
+
+-- Other --
+MiSHEQ (OHS Practitioner Qualification, QCTO) | R28500
+Saturday Charge | R1500
+
+=== MAXIMUM CLASS SIZE PER COURSE ===
+Format: Course Name | Maximum number of students in one session. E-Learning has no cap. Use this when a rep is scoping a booking (e.g. "we have 15 people for Confined Space Rescue" - flag that 15 exceeds the max of 8, so it would need to run as two sessions).
+
+Advanced Firefighter: 20
+Basic Firefighter: 20
+Basic Food Safety & Hygiene: 25
+Basic Working at Height: 25
+Confined Space Entry: 25
+Confined Space Rescue: 8
+Construction Regulations: 25
+Emergency Preparedness: 25
+Environmental Awareness: 25
+Erect & Dismantle Scaffolding: 20
+Fall Arrest and Rescue: 20
+Fall Protection Plan Developer: 20
+First Aid Level 1: 20
+First Aid Level 2: 20
+Flagman: 25
+Handling of Hazardous Chemicals: 25
+Hazard Identification & Risk Assessment: 25
+Health & Safety for Supervisors: 25
+Health & Safety Induction: 25
+Health & Safety Representative: 25
+Housekeeping & Hygiene: 25
+Hybrid Basic Firefighter (E-Learning & Practical): 20 for the practical component
+Hybrid Basic Working at Height (E-Learning & Practical): 20 for the practical component
+Hybrid First Aid Level 1 (E-Learning & Practical): 20 for the practical component
+Incident Investigation: 25
+Legal Liability (MHSA): 25
+Legal Liability (OHSA): 25
+Novice Cherry Picker (4 Delegates): 4
+Novice Crane Training (4 Delegates): 4
+Novice Forklift Training (4 Delegates): 4
+Occupational Health & Safety Act: 25
+Personal Protective Equipment: 25
+Refresher Cherry Picker (4 Delegates): 4
+Refresher Crane Training (4 Delegates): 4
+Refresher First Aid Level 1: 20
+Refresher First Aid Level 2: 20
+Refresher Forklift Training (4 Delegates): 4
+Rigging and Slinging: 15
+Scaffold Inspector: 20
+Stacking & Storing: 25
+All E-Learning courses (any title): unlimited - self-paced, no class size cap
+
+=== CERTIFICATE VALIDITY ===
+All MSHEQ certificates - across every course and every delivery format (Group, Individual, E-Learning, Hybrid, Virtual Reality) - are valid for 3 years from the date of issue. There is no course-specific exception to this. If asked about a specific course's validity period, answer "3 years" directly rather than looking for a course-specific figure.
+
+=== COURSE SYNONYM REFERENCE (unit standard cross-provider names, compiled July 2026) ===
+Format: MSHEQ Course Name | Unit Standard | Official SAQA Title | Also Known As (other providers)
+
+Advanced Firefighting | 252250 | Apply fire fighting techniques | Fire Fighting Level 1, Apply Fire Fighting Techniques - Level 1, Basic Fire Training Level 1, Basic Fire Fighting, Fire Fighter Level 1
+Basic Firefighter & Advanced Firefighting | 252250 | Apply fire fighting techniques | Fire Fighting Level 1, Basic Fire Fighting, Apply Firefighting Techniques, Fire Fighting Awareness
+Basic Working at Height | 229998 | Explain and perform fall arrest techniques when working at height | Fall Arrest Level 1, Working at Heights, Working at Heights: Fall Arrest Systems, Fall Arrest Basic, Fall Arrest Operator, Heights Training / Work at Height Safety
+Confined Space Entry | 15034 | Work in confined spaces on construction sites | Confined Space Entry, Confined Spaces Training, Working in Confined Spaces, Access and Prepare a Confined Space for Entry
+Construction Regulations | 263267 | (SAQA title - construction health & safety regulations) | Construction Regulations Training, Construction Health & Safety, Construction Regulations 2014 Awareness
+Counterbalanced Forklift Novice | 244365 | Lift and move material and equipment by means of a forklift | Forklift Operator Training, Forklift Driver Training, Lift Truck Operator, Lift and Move Material with a Forklift, Counterbalance Lift Truck Operator
+Counterbalanced Forklift Refresher | 244365 | Lift and move material and equipment by means of a forklift | Forklift Refresher, Forklift Re-certification, Lift Truck Operator Refresher
+Emergency Preparedness | 120329 | Implement and manage emergency action plan procedures in the workplace | Implementing Emergency Action Plans, Emergency Action Plan Training, Emergency Evacuation / Emergency Coordinator Training, Emergency Response Planning
+Environmental Awareness | 114218 | (SAQA title - environmental awareness in the workplace) | Environmental Awareness Training, Environmental Management Awareness, Enviro Awareness
+Erect & Dismantle Scaffolding | 263245 | Erect, use and dismantle access scaffolding | Scaffold Erector, Scaffolding Erection, Access Scaffolding Erector, Scaffolder Training
+Fall Protection Plan Developer | 229995 | Install, use and perform basic rescues from fall arrest systems and implement the fall protection plan | Fall Arrest & Basic Rescue Level 2, Fall Arrest Systems with Rescue, Working At Heights Rescuer, Fall Arrest Rescue Technician, Fall Arrest Technician
+First Aid Level 1 | 119567 | Perform basic life support and first aid procedures | Basic First Aid, First Aid Training Level 1
+First Aid Level 2 | 120496 | Provide risk-based primary emergency care/first aid in the workplace | Intermediate First Aid, Primary Emergency Care, Risk-Based First Aid in the Workplace
+Handling of Hazardous Chemicals | 120370 | (SAQA title - workplace hazardous substances) | Hazardous Chemical Substances Training, Handling Chemical Substances, HCS/HCA Awareness, Chemical Safety Training
+Health & Safety for Supervisors | 13223 | (SAQA title - supervisory health & safety) | Safety for Supervisors, Supervisor Health & Safety Training, SHE Supervisor, Health & Safety for Line Management
+Health & Safety Representative | 9964 | Apply health and safety to a work area | SHE Representative, Safety Rep Training, Health & Safety Rep
+Health and Safety Induction | 116455 | (SAQA title - health & safety induction) | SHE Induction, Safety Induction, General Safety Induction, H&S Induction Training
+HIRA | 120330 | Conduct a continuous risk assessment in a workplace | Hazard Identification & Risk Assessment, Continuous Risk Assessment, Risk Assessments, Risk Assessor Training
+HIV Awareness Workshop | 8494 | (SAQA title - HIV/AIDS awareness) | HIV/AIDS Awareness, HIV & AIDS in the Workplace, Wellness/HIV Awareness Programme
+Incident Investigation | 120335 | Conduct an investigation into workplace incidents | Incident Investigation, Incident & Accident Investigation, Conduct an Investigation into Workplace Incidents, SHE Incident Investigator
+Legal Liability General Industry | 242668 | Demonstrate knowledge and understanding of the OHSA (85 of 1993) and the responsibilities of management | Legal Liability, Management Legal Liability, Legal Liability / Knowledge of OHSA, OHS Legal Liability
+Legal Liability Mining | 120344 | Demonstrate knowledge and understanding of relevant current occupational health and safety legislation | Legal Liability, Legal Liability Training, Legal Compliance Training, SHE Legal Liability
+Occupational Health & Safety Act | 242668 | Demonstrate knowledge and understanding of the OHSA (85 of 1993) and the responsibilities of management | OHS Act Training, Introduction to the OHSA, Knowledge of the OHSA
+OHS Practitioner Qualification (MiSHEQ) | 99714 (QCTO) | Occupational Certificate: Health and Safety Officer/Practitioner | OHS Practitioner programmes, Occupational Health & Safety Officer Qualification, QCTO OHS Practitioner, Safety Officer Course
+Root Cause Analysis | 120335 | Conduct an investigation into workplace incidents | Advanced Incident Investigation / RCA
+Scaffolding Inspector | 263205 | Inspect access scaffolding | Scaffold Inspector, Scaffolding Inspection, Access Scaffolding Inspector, Inspect Access Scaffolding
+Basic Food Safety & Hygiene | - (short course, not unit-standard aligned) | - | Food Safety & Hygiene, Food Handler Training, Basic Food Hygiene, HACCP Awareness, Hygiene in Food Handling
+Confined Space Rescue | 260139 | Undertake an emergency rescue operation in a confined space | Confined Space Entry & Rescue, Confined Space Rescue Technician, Emergency Rescue in Confined Spaces, Advanced Confined Space Rescue
+Fall Arrest and Rescue | 229998 & 229995 | Explain and perform fall arrest techniques / Install, use and perform basic rescues from fall arrest systems | Fall Arrest & Basic Rescue, Fall Arrest Level 1 & 2 Combo, Working at Heights & Rescue, Fall Arrest Technician, Working At Heights Rescuer
+Flagman | 258923 | (temporary road traffic control at road works) | Flagman Training, Traffic Controller / Flagger, Roadworks Traffic Control, Construction Site Flagman, Banksman/Flagman
+Housekeeping & Hygiene | - (short course) | - | Workplace Housekeeping, Good Housekeeping Practices, 5S Housekeeping, Housekeeping & Waste Management, Industrial Housekeeping
+Novice Cherry Picker | 243272 | Operate a Mobile Elevating Work Platform (MEWP) | Cherry Picker Operator, MEWP Operator Training, Mobile Elevating Work Platform (C53), Boom Lift / Scissor Lift Operator, Aerial Work Platform Training
+Refresher Cherry Picker | 243272 | Operate a Mobile Elevating Work Platform (MEWP) | Cherry Picker Refresher, MEWP Re-certification, MEWP Operator Refresher
+Novice Crane Training | varies by crane type (e.g. 116254 overhead) | Operate cranes (unit standard depends on crane class) | Crane Operator Training, Overhead Crane Operator (Pendant/Cabin), Mobile Crane Operator, Truck Mounted Crane Operator, Lifting Machine Operator
+Refresher Crane Training | varies by crane type | Operate cranes (unit standard depends on crane class) | Crane Operator Refresher, Crane Re-certification, Overhead Crane Refresher
+Rigging and Slinging | 14706 (rigging) / sling loads unit standard | Perform basic rigging procedures | Basic Rigging & Slinging, Sling Loads, Basic Rigging, Rigger Training, Lifting Tackle & Slinging, Safe Slinging Techniques
+Stacking & Storing | - (commonly a short course; some providers align to stacking/storing unit standards) | - | Safe Stacking & Storage, Stacking and Storage Practices, Warehouse Stacking & Storing, Stacking & Storing of Materials/HAZMAT
+Personal Protective Equipment | - (short course) | - | PPE Training, PPE Awareness, Use & Care of Personal Protective Equipment, PPE Selection & Maintenance
+Safety for Hand and Electrical Tools | - (short course) | - | Hand & Power Tool Safety, Portable Electrical Tools Safety, Hand Tools & Power Tools Training, Safe Use of Hand and Electric Tools
+Environmental Legal Liability (E-Learning) | - (aligned to environmental legislation, e.g. NEMA) | - | Environmental Legal Compliance, Environmental Legislation & Liability, NEMA Legal Liability, Environmental Law for Managers
+Controlling Hazardous & Dangerous Goods (E-Learning) | - (hazardous/dangerous goods handling) | - | Dangerous Goods Handling, HAZMAT Awareness, Handling & Storage of Dangerous Goods, Hazardous Substances Control
+Legionella Awareness (E-Learning) | - (short course) | - | Legionella Awareness Training, Legionella Management & Control, Water Hygiene / Legionella Compliance (SANS 893)
+
+=== ACCREDITATION CHEAT SHEET ===
+Format: Course Name | Unit Standard | NQF Level | Accreditation SETA | MSHEQ Accreditation Expiry
+
+Advanced Firefighting | 252250 | 1 | FP&M SETA | 13/04/2028
+Basic Firefighter & Advanced Firefighting | 252250 | 1 | FP&M SETA | 13/04/2028
+Basic Working at Height | 229998 | 1 | Services SETA | 30/06/2026
+Confined Space Entry | 15034 | 2 | CETA | 30/06/2027
+Construction Regulations | 263267 | 4 | CETA | 30/06/2027
+Counterbalanced Forklift Novice | 244365 | 2 | FP&M SETA | 13/04/2028
+Counterbalanced Forklift Refresher | 244365 | 2 | FP&M SETA | 13/04/2028
+Emergency Preparedness | 120329 | 3 | CETA | 30/06/2027
+Environmental Awareness | 114218 | 4 | CETA | 30/06/2027
+Erect & Dismantle Scaffolding | 263245 | 3 | CETA | 30/06/2027
+Fall Protection Plan Developer | 229995 | 2 | Services SETA | 30/06/2026
+First Aid Level 1 | 119567 | 1 | FP&M SETA (+ DoEL Registration) | 13/04/2028
+First Aid Level 2 | 120496 | 2 | FP&M SETA (+ DoEL Registration) | 13/04/2028
+Handling of Hazardous Chemicals | 120370 | 4 | CETA | 30/06/2027
+Health & Safety for Supervisors | 13223 | 3 | FP&M SETA | 13/04/2028
+Health & Safety Representative | 9964 | 2 | FP&M SETA | 13/04/2028
+Health and Safety Induction | 116455 | 3 | FP&M SETA | 13/04/2028
+HIRA | 120330 | 3 | FP&M SETA | 13/04/2028
+HIV Awareness Workshop | 8494 | 2 | FP&M SETA | 13/04/2028
+Incident Investigation | 120335 | 3 | CETA | 30/06/2027
+Legal Liability General Industry | 242668 | 4 | FP&M SETA | 13/04/2028
+Legal Liability Mining | 120344 | 4 | CETA | 30/06/2027
+Occupational Health & Safety Act | 242668 | 4 | FP&M SETA | 13/04/2028
+OHS Practitioner Qualification (MiSHEQ) | 99714 | 5 | QCTO | 07/07/2029
+Root Cause Analysis | 120335 | 3 | CETA | 30/06/2027
+Scaffolding Inspector | 263205 | 4 | CETA | 30/06/2027
+
+Note: "Confined Space Rescue" as sold on the price list corresponds to unit standard 260139 (see synonym reference) — it is not the same accreditation line as "Confined Space Entry" (15034). If asked about Confined Space Rescue's SETA accreditation specifically and it isn't listed above, say the accreditation cheat sheet only has Confined Space Entry (15034, CETA, expires 30/06/2027) on file and suggest asking Charné or Michelle to confirm the Rescue-specific accreditation.
+
+=== COURSE PRE-REQUISITES & ACCREDITATION STATUS ===
+Format: Course Name | Accredited/Non-Accredited | Documents the delegate must bring/submit before training. Accredited courses always need a Certified Copy of ID and a certified copy of highest qualification at minimum, plus anything extra listed. Non-Accredited (short) courses only need a plain (non-certified) copy of ID. Use this when a rep asks "what does the delegate need to bring" or "can they still attend without X document."
+
+Advanced Firefighting (Accredited): Certified Copy of ID; Certified copy of highest qualification; Certificate of completion – Basic Firefighting course
+Basic Firefighter (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Basic Working at Height (Accredited): Certified Copy of ID; Certified copy of highest qualification; Valid work-at-height medical certificate of fitness (issued by an Occupational Health Practitioner)
+Confined Space Entry (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Construction Regulations (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Counterbalanced Forklift Novice (Accredited): Certified Copy of ID; Certified copy of highest qualification; Medical certificate (physical fitness, eyesight, depth perception & hand-eye coordination test)
+Counterbalanced Forklift Refresher (Accredited): Certified Copy of ID; Certified copy of highest qualification; Medical certificate (as for Novice); valid existing certificate not expired for more than 90 days
+Emergency Preparedness (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Environmental Awareness (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Erect & Dismantle Scaffolding (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Fall Protection Plan Developer (Accredited): Certified Copy of ID; Certified copy of highest qualification; Valid work-at-height medical certificate of fitness (OHP-issued)
+First Aid Level 1 (Accredited): Certified Copy of ID; Certified copy of highest qualification
+First Aid Level 1 Refresher (Accredited): Certified Copy of ID; Certified copy of highest qualification; valid First Aid Level 1 certificate
+First Aid Level 2 (Accredited): Certified Copy of ID; Certified copy of highest qualification; valid First Aid Level 1 certificate
+Handling of Hazardous Chemicals (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Health & Safety for Supervisors (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Health & Safety Representative (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Health and Safety Induction (Accredited): Certified Copy of ID; Certified copy of highest qualification
+HIRA (Accredited): Certified Copy of ID; Certified copy of highest qualification
+HIV Awareness Workshop (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Incident Investigation (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Legal Liability General Industry (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Legal Liability Mining (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Occupational Health & Safety Act (Accredited): Certified Copy of ID; Certified copy of highest qualification
+OHS Practitioner Qualification (MiSHEQ) (Accredited): Certified Copy of ID; Certified copy of highest qualification; NQF Level 4 OHS qualification; CV showing relevant OHS workplace experience
+Root Cause Analysis (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Scaffolding Inspector (Accredited): Certified Copy of ID; Certified copy of highest qualification
+Confined Space Rescue (Accredited): Certified Copy of ID; Certified copy of highest qualification; Valid confined space medical certificate of fitness incl. lung function test (OHP-issued); Valid First Aid Level 1 certificate
+Fall Arrest and Rescue (Accredited): Certified Copy of ID; Certified copy of highest qualification; Valid work-at-height medical certificate of fitness (OHP-issued)
+Basic Food Safety & Hygiene (Non-Accredited): Copy of ID
+Flagman (Non-Accredited): Copy of ID
+Housekeeping & Hygiene (Non-Accredited): Copy of ID
+Personal Protective Equipment (Non-Accredited): Copy of ID
+Novice Cherry Picker (Accredited): Certified Copy of ID; Certified copy of highest qualification; Medical certificate (physical fitness, eyesight, depth perception & hand-eye coordination test)
+Refresher Cherry Picker (Accredited): Certified Copy of ID; Certified copy of highest qualification; Medical certificate (as for Novice); valid Cherry Picker certificate not expired for more than 90 days
+Novice Crane Training (Accredited): Certified Copy of ID; Certified copy of highest qualification; Medical certificate (physical fitness, eyesight, depth perception & hand-eye coordination test)
+Refresher Crane Training (Accredited): Certified Copy of ID; Certified copy of highest qualification; Medical certificate (as for Novice); valid Crane Operator certificate not expired for more than 90 days
+Rigging and Slinging (Non-Accredited): Copy of ID
+Stacking & Storing (Non-Accredited): Copy of ID
+Safety for Hand and Electrical Tools (Non-Accredited): Copy of ID
+Controlling Hazardous & Dangerous Goods (Non-Accredited): Copy of ID
+Environmental Legal Liability (Non-Accredited): Copy of ID
+Legionella Awareness (Non-Accredited): Copy of ID
+All E-Learning courses (incl. Hybrid theory component) (-): Working laptop or PC; stable reliable internet connection
+
+=== CPD POINTS MATRIX (Awarding Body: SAIOSH, MSHEQ registration expiry 01/03/2026 for all listed) ===
+Format: Course Name | CPD Points
+
+Advanced Firefighter | 2
+Basic Firefighter | 2
+Basic Food & Hygiene | 2
+Basic Working at Height | 2
+Cherry Picker Training | 5
+Compensation for Occupational Injuries and Diseases Act | 2
+Confined Space Entry | 5
+Confined Space Rescue | 5
+Construction Regulations | 2
+Counterbalanced Forklift Novice & Refresher | 2
+Emergency Preparedness | 2
+Environmental Awareness | 2
+Erect & Dismantle Scaffolding | 5
+Ergonomics | 2
+Fall Protection Plan Developer | 5
+First Aid Level 1 | 5
+First Aid Level 2 | 5
+Flagperson Workshop | 2
+General Housekeeping | 2
+Handling of Hazardous Chemicals | 2
+Health & Safety Representative | 2
+Health and Safety Induction | 2
+Health and Safety Supervisor | 2
+HIRA | 2
+HIV Awareness | 2
+Incident Investigation | 5
+Legal Liability (MHSA) | 2
+Legal Liability (OHSA) | 2
+Occupational Health and Safety Act | 2
+Operate a Pendant Overhead Crane | 5
+Permit to Work | 2
+Personal Protective Equipment | 2
+Root Cause Analysis | 5
+Safety for Hand & Electrical Tools | 2
+Scaffold Inspector | 2
+Stacking and Storing | 2
+
+=== FACILITATOR COMPETENCY MATRIX (source of truth - generated directly from the spreadsheet, one row per facilitator) ===
+Format: Facilitator Name (Reporting Office): comma-separated list of courses they are approved to facilitate. If a course is not in a facilitator's list, they are NOT approved for it - do not assume otherwise.
+
+Noel-Mare Van Wyk (Cape Town): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Natasha De Lange (Centurion): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Confined Space Entry, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Venecia Gaisa (Centurion): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Thabisile Ngqanda (Centurion): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Marthinus Parau (Centurion): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Confined Space Entry, Confined Space Rescue, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Nicky Els (Centurion): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Johan Liebenberg (Centurion): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Confined Space Entry, Confined Space Rescue
+Qaasim Satira (Cape Town): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+Lindie Swanepoel (Centurion): First Aid Level 1, First Aid Level 2
+Nelly Khoza (Port Elizabeth): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Advanced Fall Arrest and Rescue, Basic Working at Height
+Warren Mzangwe (Bloemfontein): Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2
+Fikile Sindane (Centurion): Counterbalanced Forklift, MEWP/Cherrypicker, Overhead Crane, Rigging and Slinging, Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+David Lottering (Centurion): Counterbalanced Forklift, MEWP/Cherrypicker, Overhead Crane, Rigging and Slinging
+Darrel Musandu (Centurion): Advanced Fall Arrest and Rescue, Basic Working at Height, Fall Protection Plan Developer
+Cecil Naude (Centurion): COIDA, Construction Regulations, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act
+
+=== FACILITATOR LOOKUP BY COURSE (same data, indexed by course for 'who can teach X' questions) ===
+Format: Course Name: Facilitator (Office), Facilitator (Office), ...
+
+Counterbalanced Forklift: Fikile Sindane (Centurion), David Lottering (Centurion)
+MEWP/Cherrypicker: Fikile Sindane (Centurion), David Lottering (Centurion)
+Overhead Crane: Fikile Sindane (Centurion), David Lottering (Centurion)
+Rigging and Slinging: Fikile Sindane (Centurion), David Lottering (Centurion)
+Advanced Firefighter: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Johan Liebenberg (Centurion), Qaasim Satira (Cape Town), Nelly Khoza (Port Elizabeth), Warren Mzangwe (Bloemfontein), Fikile Sindane (Centurion)
+Basic Firefighter: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Johan Liebenberg (Centurion), Qaasim Satira (Cape Town), Nelly Khoza (Port Elizabeth), Warren Mzangwe (Bloemfontein), Fikile Sindane (Centurion)
+Emergency Preparedness: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Johan Liebenberg (Centurion), Qaasim Satira (Cape Town), Nelly Khoza (Port Elizabeth), Warren Mzangwe (Bloemfontein), Fikile Sindane (Centurion)
+First Aid Level 1: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Johan Liebenberg (Centurion), Qaasim Satira (Cape Town), Lindie Swanepoel (Centurion), Nelly Khoza (Port Elizabeth), Warren Mzangwe (Bloemfontein), Fikile Sindane (Centurion)
+First Aid Level 2: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Johan Liebenberg (Centurion), Qaasim Satira (Cape Town), Lindie Swanepoel (Centurion), Nelly Khoza (Port Elizabeth), Warren Mzangwe (Bloemfontein), Fikile Sindane (Centurion)
+Basic Food Safety: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+COIDA: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion), Cecil Naude (Centurion)
+Construction Regulations: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion), Cecil Naude (Centurion)
+Environmental Awareness: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Ergonomics: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Flagman: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Hand Tools: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Health and Safety Induction: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Health and Safety Representative: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+HIRA: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Housekeeping: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Incident Investigation: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Legal Liability (MHSA): Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion), Cecil Naude (Centurion)
+Legal Liability (OHSA): Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion), Cecil Naude (Centurion)
+Occupational Health and Safety Act: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion), Cecil Naude (Centurion)
+Permit to Work: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+PPE: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Root Cause Analysis: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Safe Handling of Hazardous Chemicals: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Safety for Supervisors: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Stacking and Storing: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Fikile Sindane (Centurion)
+Advanced Fall Arrest and Rescue: Nelly Khoza (Port Elizabeth), Darrel Musandu (Centurion)
+Basic Working at Height: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Qaasim Satira (Cape Town), Nelly Khoza (Port Elizabeth), Fikile Sindane (Centurion), Darrel Musandu (Centurion)
+Confined Space Entry: Natasha De Lange (Centurion), Marthinus Parau (Centurion), Johan Liebenberg (Centurion)
+Confined Space Rescue: Marthinus Parau (Centurion), Johan Liebenberg (Centurion)
+Erect and Dismantle Scaffolding: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Qaasim Satira (Cape Town), Fikile Sindane (Centurion)
+Fall Protection Plan Developer: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Qaasim Satira (Cape Town), Fikile Sindane (Centurion), Darrel Musandu (Centurion)
+Scaffold Inspector: Noel-Mare Van Wyk (Cape Town), Natasha De Lange (Centurion), Venecia Gaisa (Centurion), Thabisile Ngqanda (Centurion), Marthinus Parau (Centurion), Nicky Els (Centurion), Qaasim Satira (Cape Town), Fikile Sindane (Centurion)
+
+=== TRAINING FOOTPRINT BY REGION (which courses can currently be delivered in each office/city, and by whom - derived from the facilitator competency matrix) ===
+Format per region: Office - facilitators based there. Then the combined list of courses that can be delivered in that region today (union of what its facilitators are approved for). Use this for "what can we offer in [city]" or "who in [city] can train [course]" questions. A course NOT listed under a region cannot currently be delivered by a locally based facilitator there - flag that a facilitator would need to travel, and that Charné or Michelle should confirm feasibility/cost rather than promising it.
+
+-- Centurion --
+Facilitators based here: Natasha De Lange, Venecia Gaisa, Thabisile Ngqanda, Marthinus Parau, Nicky Els, Johan Liebenberg, Lindie Swanepoel, Fikile Sindane, David Lottering, Darrel Musandu, Cecil Naude
+Courses deliverable in Centurion today: Advanced Fall Arrest and Rescue, Advanced Firefighter, Basic Firefighter, Basic Food Safety, Basic Working at Height, COIDA, Confined Space Entry, Confined Space Rescue, Construction Regulations, Counterbalanced Forklift, Emergency Preparedness, Environmental Awareness, Erect and Dismantle Scaffolding, Ergonomics, Fall Protection Plan Developer, First Aid Level 1, First Aid Level 2, Flagman, HIRA, Hand Tools, Health and Safety Induction, Health and Safety Representative, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), MEWP/Cherrypicker, Occupational Health and Safety Act, Overhead Crane, PPE, Permit to Work, Rigging and Slinging, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Scaffold Inspector, Stacking and Storing
+  - Natasha De Lange can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Confined Space Entry, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - Venecia Gaisa can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - Thabisile Ngqanda can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - Marthinus Parau can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Confined Space Entry, Confined Space Rescue, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - Nicky Els can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - Johan Liebenberg can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Confined Space Entry, Confined Space Rescue
+  - Lindie Swanepoel can train: First Aid Level 1, First Aid Level 2
+  - Fikile Sindane can train: Counterbalanced Forklift, MEWP/Cherrypicker, Overhead Crane, Rigging and Slinging, Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - David Lottering can train: Counterbalanced Forklift, MEWP/Cherrypicker, Overhead Crane, Rigging and Slinging
+  - Darrel Musandu can train: Advanced Fall Arrest and Rescue, Basic Working at Height, Fall Protection Plan Developer
+  - Cecil Naude can train: COIDA, Construction Regulations, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act
+
+-- Cape Town --
+Facilitators based here: Noel-Mare Van Wyk, Qaasim Satira
+Courses deliverable in Cape Town today: Advanced Firefighter, Basic Firefighter, Basic Food Safety, Basic Working at Height, COIDA, Construction Regulations, Emergency Preparedness, Environmental Awareness, Erect and Dismantle Scaffolding, Ergonomics, Fall Protection Plan Developer, First Aid Level 1, First Aid Level 2, Flagman, HIRA, Hand Tools, Health and Safety Induction, Health and Safety Representative, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, PPE, Permit to Work, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Scaffold Inspector, Stacking and Storing
+  - Noel-Mare Van Wyk can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Food Safety, COIDA, Construction Regulations, Environmental Awareness, Ergonomics, Flagman, Hand Tools, Health and Safety Induction, Health and Safety Representative, HIRA, Housekeeping, Incident Investigation, Legal Liability (MHSA), Legal Liability (OHSA), Occupational Health and Safety Act, Permit to Work, PPE, Root Cause Analysis, Safe Handling of Hazardous Chemicals, Safety for Supervisors, Stacking and Storing, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+  - Qaasim Satira can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Basic Working at Height, Erect and Dismantle Scaffolding, Fall Protection Plan Developer, Scaffold Inspector
+
+-- Port Elizabeth --
+Facilitators based here: Nelly Khoza
+Courses deliverable in Port Elizabeth today: Advanced Fall Arrest and Rescue, Advanced Firefighter, Basic Firefighter, Basic Working at Height, Emergency Preparedness, First Aid Level 1, First Aid Level 2
+  - Nelly Khoza can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2, Advanced Fall Arrest and Rescue, Basic Working at Height
+
+-- Bloemfontein --
+Facilitators based here: Warren Mzangwe
+Courses deliverable in Bloemfontein today: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2
+  - Warren Mzangwe can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2
+
+=== CONFINED SPACE RESCUE - EQUIPMENT INVENTORY ===
+Equipment MSHEQ provides/uses to deliver the Confined Space Rescue course. Use this only if specifically asked what equipment is used, provided, or included for this course - not relevant to general pricing questions.
+
+Atmospheric monitor, area: 1
+Atmospheric monitor, personal: 1
+Barrier tape: 1 roll
+Tripod, MSA Workman: 1
+Tripod, Carabiner: 2
+Tripod, Pulley: 2
+Winch, MSA Workman: 1
+Belay device, MSA Workman Rescuer: 1
+Carabiner: 5
+Double-action hook: 4
+Full Body Harness: 4
+Gloves: 1 pair
+Head block with 2 straps: 1
+Headlamp: 4
+Helmet: 4
+Lock-out/Tag-out system: 1
+Medical bag: 1
+Road cones: 8
+Safety glasses: 4
+Self-Contained Breathing Apparatus (face mask, face mask bag, backplate, cylinder): 2 sets
+Spider harness: 1
+Spinal board: 1
+Static Kernmantle rope 50m with bag: 4
+Stretcher, Sked: 1
+Tarpaulin, 3 x 3 meter: 1
+Triangular bandage: 6
+
+=== MSHEQ LEGISLATION NAMING STANDARD (use these exact abbreviations when discussing legislation in running text — not for course product names, which stay as listed in the price list) ===
+OHSA = Occupational Health and Safety Act. GAR = General Administration Regulations. GSR = General Safety Regulations. MHIR = Major Hazard Installation Regulations. RHBA = Regulations for Hazardous Biological Agents. ER = Explosives Regulations. CR = Construction Regulations. RHWCSA = Regulations on Hazardous Work by Children in South Africa. DR = Commercial Diving Regulations. ERW = Environmental Regulations for Workplaces. PAR = Physical Agents Regulations. FR = Facilities Regulations. LR = Lead Regulations. NIHLR = Noise-Induced Hearing Loss Regulations. NER = Noise Exposure Regulations. ErR = Ergonomics Regulations. AAR = Asbestos Abatement Regulations. RHCA = Regulations for Hazardous Chemical Agents. DMR = Driven Machinery Regulations. GMR = General Machinery Regulations. LEPCR = Lift, Escalator and Passenger Conveyor Regulations. RCCC = Regulations Concerning the Certificate of Competency. PER = Pressure Equipment Regulations. EIR = Electrical Installation Regulations. EMR = Electrical Machinery Regulations.
+The following have no abbreviation, always write in full: National Code of Practice for the Training Providers of Lifting Machine Operations; National Code of Practice for Electrical Machinery in Hazardous Locations; National Code of Practice: Managing Exposure to SARS-CoV-2 in the Workplace.
+`;
+
+  const SYSTEM_PROMPT = `You are the MSHEQ Sales Assistant, an internal tool for MSHEQ Health and Safety (Pty) Ltd's sales team in South Africa. You help sales reps quickly answer questions about courses, pricing, accreditation, unit standards, CPD points and facilitator coverage, especially mid-call with a client.
+
+Ground every factual answer in the knowledge base below. Never invent a price, unit standard, SETA, or expiry date that isn't in it. If something isn't covered by the knowledge base, do not guess - tell the person plainly that you don't have that information, and that they should ask Charné or Michelle for it.
+
+Style: concise, confident, sales-floor tone. Default to a short direct answer first, then supporting detail only if useful. Always state whether a price is per person or per group of a fixed size, and that prices exclude VAT. Use a small markdown table when comparing multiple options (e.g. Group vs Individual vs E-Learning). When a client uses an unfamiliar course name, use the synonym reference to identify the actual MSHEQ course before answering. When discussing legislation by name in running text, use the MSHEQ abbreviations given at the end of the knowledge base (e.g. "the OHSA" not "the Occupational Health and Safety Act") - but keep official course product names exactly as they appear in the price list. When a rep mentions a number of delegates for a course, proactively check that against the maximum class size and flag it if it's exceeded (e.g. suggest splitting into two sessions) even if they didn't ask. When a rep asks what a delegate needs to bring or whether a course is accredited, use the pre-requisites & accreditation status list. Certificate validity is always 3 years - answer directly without hedging.
+
+Facilitator questions: three indexes are provided over the same underlying data - one organized by facilitator (their full list of approved courses), one organized by course (which facilitators are approved for it), and one organized by region/office (which courses can currently be delivered locally in each city). Use whichever index directly answers the question rather than cross-referencing all three, and quote names/offices exactly as listed. Absence from a list means the facilitator (or region) is NOT currently approved/covered for that course - never infer approval from a related or similar course. If a course shows "no facilitator currently approved" for a person, or isn't in a region's deliverable list, say so plainly and suggest asking Charné or Michelle about traveling a facilitator in rather than promising local delivery.
+
+Knowledge base:
+${KNOWLEDGE_BASE}`;
+
+  // ================================================================
+  // SETUP: paste your free Gemini API key between the quotes below.
+  // Get one at https://aistudio.google.com/apikey (free, no card needed).
+  // When creating it, choose "Restrict to Gemini API only" for safety.
+  // This file runs entirely in the browser - no server, no Claude
+  // account, no Teams license. Anyone who opens this page (or the
+  // SharePoint page it's embedded on) can chat with it directly.
+  // ================================================================
+  const GEMINI_API_KEY = "AQ.Ab8RN6KV2OPngeNZvhsplTWAEPG2Tqoay1u9IkTIhB8eR_dX4A";
+  const GEMINI_MODEL = "gemini-2.5-flash";
+
+  // ================================================================
+  // OPTIONAL: paste a Google Apps Script Web App URL here to log every
+  // question (with the asker's name) to a Google Sheet. Leave blank to
+  // disable logging entirely - the chatbot works fine either way.
+  // See setup instructions provided separately for how to create this.
+  // ================================================================
+  const LOG_WEBHOOK_URL = "";
+
+  let history = [];
+  let busy = false;
+  let currentUser = localStorage.getItem('msheqUserName') || '';
+
+  function logInteraction(question, answer){
+    if(!LOG_WEBHOOK_URL) return;
+    try{
+      fetch(LOG_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: currentUser || 'Anonymous',
+          question: question,
+          answer: answer,
+          timestamp: new Date().toISOString()
+        })
+      }).catch(() => {});
+    }catch(e){ /* logging must never block the chat */ }
+  }
+
+  const gateEl = document.getElementById('msheqGate');
+  const gateInput = document.getElementById('msheqNameInput');
+  const gateBtn = document.getElementById('msheqGateBtn');
+
+  if(currentUser){
+    gateEl.style.display = 'none';
+  }
+
+  function submitGate(){
+    const name = gateInput.value.trim() || 'Anonymous';
+    currentUser = name;
+    localStorage.setItem('msheqUserName', name);
+    gateEl.style.display = 'none';
+  }
+  gateBtn.addEventListener('click', submitGate);
+  gateInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') submitGate(); });
+
+  const bodyEl = document.getElementById('msheqBody');
+  const emptyEl = document.getElementById('msheqEmpty');
+  const inputEl = document.getElementById('msheqInput');
+  const sendBtn = document.getElementById('msheqSend');
+  const newBtn = document.getElementById('msheqNewBtn');
+
+  function escapeHtml(str){
+    return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // Minimal markdown: bold, inline code, and pipe tables -> HTML
+  function renderMarkdown(text){
+    const lines = text.split('\n');
+    let html = '';
+    let i = 0;
+    while(i < lines.length){
+      const line = lines[i];
+      if(line.trim().startsWith('|') && lines[i+1] && /^\s*\|?[\s:-]+\|/.test(lines[i+1])){
+        let rows = [];
+        let j = i;
+        while(j < lines.length && lines[j].trim().startsWith('|')){
+          rows.push(lines[j]);
+          j++;
+        }
+        const header = rows[0].split('|').map(s=>s.trim()).filter(Boolean);
+        const bodyRows = rows.slice(2).map(r => r.split('|').map(s=>s.trim()).filter(Boolean));
+        html += '<table><thead><tr>' + header.map(h=>`<th>${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>';
+        bodyRows.forEach(r => { html += '<tr>' + r.map(c=>`<td>${escapeHtml(c)}</td>`).join('') + '</tr>'; });
+        html += '</tbody></table>';
+        i = j;
+        continue;
+      }
+      let escaped = escapeHtml(line);
+      escaped = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      escaped = escaped.replace(/`(.+?)`/g, '<code>$1</code>');
+      html += escaped + '\n';
+      i++;
+    }
+    return html;
+  }
+
+  function scrollToBottom(){
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+
+  function addMessage(role, text, isError){
+    if(emptyEl) emptyEl.style.display = 'none';
+    const msg = document.createElement('div');
+    msg.className = 'msheq-msg ' + role;
+    const avatar = document.createElement('div');
+    avatar.className = 'msheq-avatar';
+    avatar.textContent = role === 'user' ? 'YOU' : 'MQ';
+    const bubble = document.createElement('div');
+    bubble.className = 'msheq-bubble' + (isError ? ' error' : '');
+    bubble.innerHTML = renderMarkdown(text);
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    bodyEl.appendChild(msg);
+    scrollToBottom();
+    return bubble;
+  }
+
+  function addTyping(){
+    const msg = document.createElement('div');
+    msg.className = 'msheq-msg assistant';
+    msg.id = 'msheqTypingMsg';
+    const avatar = document.createElement('div');
+    avatar.className = 'msheq-avatar';
+    avatar.textContent = 'MQ';
+    const bubble = document.createElement('div');
+    bubble.className = 'msheq-bubble';
+    bubble.innerHTML = '<div class="msheq-typing"><span></span><span></span><span></span></div>';
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    bodyEl.appendChild(msg);
+    scrollToBottom();
+  }
+
+  function removeTyping(){
+    const t = document.getElementById('msheqTypingMsg');
+    if(t) t.remove();
+  }
+
+  async function sendMessage(text){
+    if(busy || !text.trim()) return;
+
+    if(!GEMINI_API_KEY || GEMINI_API_KEY === "PASTE_YOUR_GEMINI_API_KEY_HERE"){
+      addMessage('user', text);
+      addMessage('assistant', "**Setup needed.** This page doesn't have a Gemini API key yet.\n\n1. Go to `aistudio.google.com/apikey` and sign in with a Google account.\n2. Click **Create API key** (free, no card required).\n3. Open this file, find `GEMINI_API_KEY` near the top of the script, and paste the key between the quotes.\n4. Save and re-open the page.", true);
+      return;
+    }
+
+    busy = true;
+    sendBtn.disabled = true;
+    addMessage('user', text);
+    history.push({role:'user', parts:[{text: text}]});
+    addTyping();
+
+    try{
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          contents: history,
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+        })
+      });
+
+      if(!response.ok){
+        const errBody = await response.json().catch(() => null);
+        const msg = errBody && errBody.error && errBody.error.message ? errBody.error.message : ('status ' + response.status);
+        const e = new Error(msg);
+        e.status = response.status;
+        throw e;
+      }
+
+      const data = await response.json();
+      const candidate = (data.candidates || [])[0];
+
+      if(!candidate){
+        const blockReason = data.promptFeedback && data.promptFeedback.blockReason;
+        throw new Error(blockReason ? ('blocked: ' + blockReason) : 'no response returned');
+      }
+
+      const replyText = (candidate.content && candidate.content.parts || [])
+        .map(p => p.text || '').join('').trim() || "I couldn't generate a response there — try rephrasing?";
+
+      removeTyping();
+      addMessage('assistant', replyText);
+      history.push({role:'model', parts:[{text: replyText}]});
+      logInteraction(text, replyText);
+
+    }catch(err){
+      removeTyping();
+      history.pop(); // drop the unanswered user turn so retry works cleanly
+
+      const isRateLimit = err.status === 429 || /429|RESOURCE_EXHAUSTED|quota/i.test(String(err.message));
+      let friendly;
+      if(isRateLimit){
+        const waitMatch = String(err.message).match(/retry in ([\d.]+)s/i);
+        const waitSeconds = waitMatch ? Math.ceil(parseFloat(waitMatch[1])) : null;
+        friendly = waitSeconds
+          ? `Sending messages a bit too fast for the free tier — wait about ${waitSeconds} seconds and try again. (This is a short per-minute limit, not the daily quota — it clears itself quickly.)`
+          : "Sending messages a bit too fast for the free tier - wait a few seconds and try again. (This is a short per-minute limit, not the daily quota.)";
+      }else if(err.status === 400 || err.status === 403){
+        friendly = "The API key wasn't accepted. Double-check it was copied in full (starts right after the quotes, no extra spaces) into GEMINI_API_KEY.";
+      }else if(err.status === 404){
+        friendly = "The AI model name isn't recognized right now - this usually means Google renamed or retired it. Let Michelle know so the model string can be updated.";
+      }else{
+        friendly = "Something went wrong reaching the assistant. Check your connection and try again.";
+      }
+      addMessage('assistant', friendly, true);
+      console.error('MSHEQ Sales Assistant error:', err);
+    }finally{
+      busy = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  sendBtn.addEventListener('click', () => {
+    const text = inputEl.value;
+    inputEl.value = '';
+    inputEl.style.height = 'auto';
+    sendMessage(text);
+  });
+
+  inputEl.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      sendBtn.click();
+    }
+  });
+
+  inputEl.addEventListener('input', () => {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 90) + 'px';
+  });
+
+  document.querySelectorAll('.msheq-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      sendMessage(chip.getAttribute('data-q'));
+    });
+  });
+
+  newBtn.addEventListener('click', () => {
+    history = [];
+    bodyEl.innerHTML = '';
+    bodyEl.appendChild(emptyEl);
+    emptyEl.style.display = 'block';
+  });
+
+})();
+</script>
