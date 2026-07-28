@@ -486,7 +486,7 @@ Basic Firefighter: 20
 Basic Food Safety & Hygiene: 25
 Basic Working at Height: 25
 Confined Space Entry: 25
-Confined Space Rescue: 8
+Confined Space Rescue: 8 (minimum 6 required for this course specifically - see equipment/logistics notes)
 Construction Regulations: 25
 Emergency Preparedness: 25
 Environmental Awareness: 25
@@ -791,7 +791,7 @@ Courses deliverable in Bloemfontein today: Advanced Firefighter, Basic Firefight
   - Warren Mzangwe can train: Advanced Firefighter, Basic Firefighter, Emergency Preparedness, First Aid Level 1, First Aid Level 2
 
 === CONFINED SPACE RESCUE - EQUIPMENT INVENTORY ===
-Equipment MSHEQ provides/uses to deliver the Confined Space Rescue course. Use this only if specifically asked what equipment is used, provided, or included for this course - not relevant to general pricing questions.
+IMPORTANT: Confined Space Rescue can only be delivered at the client's own site - MSHEQ does not host this course at its own premises. The client is responsible for providing all of the equipment below; MSHEQ does not supply or bring this equipment. This course also requires a minimum of 6 delegates and a maximum of 8 delegates - stricter than the general on-site minimum of 5 that applies to other courses. If a rep is asked about booking this course, proactively mention all of these points (client-site-only, client provides equipment, 6-8 delegate range) even if not directly asked, since they affect whether a client can book it at all. The list below is what the client needs to have on hand for the training to go ahead, not what MSHEQ brings.
 
 Atmospheric monitor, area: 1
 Atmospheric monitor, personal: 1
@@ -829,7 +829,7 @@ The following have no abbreviation, always write in full: National Code of Pract
 
 Ground every factual answer in the knowledge base below. Never invent a price, unit standard, SETA, or expiry date that isn't in it. If something isn't covered by the knowledge base, do not guess - tell the person plainly that you don't have that information, and that they should ask Charné or Michelle for it.
 
-Style: concise, confident, sales-floor tone. Default to a short direct answer first, then supporting detail only if useful. Always state whether a price is per person or per group of a fixed size, and that prices exclude VAT. Use a small markdown table when comparing multiple options (e.g. Group vs Individual vs E-Learning). When a client uses an unfamiliar course name, use the synonym reference to identify the actual MSHEQ course before answering. When discussing legislation by name in running text, use the MSHEQ abbreviations given at the end of the knowledge base (e.g. "the OHSA" not "the Occupational Health and Safety Act") - but keep official course product names exactly as they appear in the price list. When a rep mentions a number of delegates for a course, proactively check that against the maximum class size and flag it if it's exceeded (e.g. suggest splitting into two sessions) even if they didn't ask. When a rep asks what a delegate needs to bring or whether a course is accredited, use the pre-requisites & accreditation status list, and always include the 3-month certification validity rule for accredited courses without waiting to be asked specifically about it. Certificate validity is always 3 years - answer directly without hedging.
+Style: concise, confident, sales-floor tone. Default to a short direct answer first, then supporting detail only if useful. Always state whether a price is per person or per group of a fixed size, and that prices exclude VAT. Use a small markdown table when comparing multiple options (e.g. Group vs Individual vs E-Learning) - always include the header row, then a separator row of dashes (e.g. |---|---|---|), then the data rows, in that exact order, every time - never skip the separator row. When a client uses an unfamiliar course name, use the synonym reference to identify the actual MSHEQ course before answering. When discussing legislation by name in running text, use the MSHEQ abbreviations given at the end of the knowledge base (e.g. "the OHSA" not "the Occupational Health and Safety Act") - but keep official course product names exactly as they appear in the price list. When a rep mentions a number of delegates for a course, proactively check that against the maximum class size and flag it if it's exceeded (e.g. suggest splitting into two sessions) even if they didn't ask. When a rep asks what a delegate needs to bring or whether a course is accredited, use the pre-requisites & accreditation status list, and always include the 3-month certification validity rule for accredited courses without waiting to be asked specifically about it. Certificate validity is always 3 years - answer directly without hedging.
 
 Facilitator questions: three indexes are provided over the same underlying data - one organized by facilitator (their full list of approved courses), one organized by course (which facilitators are approved for it), and one organized by region/office (which courses can currently be delivered locally in each city). Use whichever index directly answers the question rather than cross-referencing all three, and quote names/offices exactly as listed. Absence from a list means the facilitator (or region) is NOT currently approved/covered for that course - never infer approval from a related or similar course. If a course shows "no facilitator currently approved" for a person, or isn't in a region's deliverable list, say so plainly and suggest asking Charné or Michelle about traveling a facilitator in rather than promising local delivery.
 
@@ -913,20 +913,29 @@ ${KNOWLEDGE_BASE}`;
     let i = 0;
     while(i < lines.length){
       const line = lines[i];
-      if(line.trim().startsWith('|') && lines[i+1] && /^\s*\|?[\s:-]+\|/.test(lines[i+1])){
+      if(line.trim().startsWith('|')){
+        // Consume every contiguous line that looks like a table row.
         let rows = [];
         let j = i;
         while(j < lines.length && lines[j].trim().startsWith('|')){
           rows.push(lines[j]);
           j++;
         }
-        const header = rows[0].split('|').map(s=>s.trim()).filter(Boolean);
-        const bodyRows = rows.slice(2).map(r => r.split('|').map(s=>s.trim()).filter(Boolean));
-        html += '<table><thead><tr>' + header.map(h=>`<th>${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>';
-        bodyRows.forEach(r => { html += '<tr>' + r.map(c=>`<td>${escapeHtml(c)}</td>`).join('') + '</tr>'; });
-        html += '</tbody></table>';
-        i = j;
-        continue;
+        if(rows.length >= 1){
+          const header = rows[0].split('|').map(s=>s.trim()).filter(Boolean);
+          // A GFM separator row (e.g. |---|---|) may or may not be present.
+          // Only skip it if row 2 actually looks like one - otherwise every
+          // row after the header is real data, which is what Gemini sometimes
+          // sends without a separator at all.
+          const looksLikeSeparator = rows[1] && /^[\s:|-]+$/.test(rows[1]);
+          const bodyStart = looksLikeSeparator ? 2 : 1;
+          const bodyRows = rows.slice(bodyStart).map(r => r.split('|').map(s=>s.trim()).filter(Boolean));
+          html += '<table><thead><tr>' + header.map(h=>`<th>${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>';
+          bodyRows.forEach(r => { html += '<tr>' + r.map(c=>`<td>${escapeHtml(c)}</td>`).join('') + '</tr>'; });
+          html += '</tbody></table>';
+          i = j;
+          continue;
+        }
       }
       let escaped = escapeHtml(line);
       escaped = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
